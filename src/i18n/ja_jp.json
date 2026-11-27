@@ -315,6 +315,8 @@
   "settings.dockWindowSnapHelp": "別の窓（ポップアップ）に出したダイアログを、本体の窓の端に寄せて離すと、その端の欄に置きます。",
   "settings.autoBypass": "重いプラグインを自動で素通しにする",
   "settings.autoBypassHelp": "処理が間に合わない状態が続いたとき、そのプラグインを素通しにして音の途切れを防ぐ。オフにすると、音が途切れても掛け続ける。プラグインが止まったときと、出力が壊れたときは、この設定によらず素通しになる",
+  "settings.vstGuiWorker": "VST の画面を別のスレッドで動かす",
+  "settings.vstGuiWorkerHelp": "VST 自身の画面を、ページとは別のスレッド（Worker）で動かす。初めて開くときの読み込みで、画面が固まらない。オフにすると、ページのスレッドで動かす",
 
   "export.title": "音声ファイルに書き出す",
   "export.run": "書き出し",

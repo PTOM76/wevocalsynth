@@ -315,6 +315,8 @@
   "settings.dockWindowSnapHelp": "將顯示在獨立視窗中的對話方塊拖到主視窗邊緣後放開，會停靠到該邊的面板。",
   "settings.autoBypass": "自動直通過重的外掛",
   "settings.autoBypassHelp": "處理持續跟不上時，讓該外掛直通，以免聲音斷續。關閉後，即使聲音斷續也繼續套用。外掛停止或輸出損壞時，無論此設定為何都會直通",
+  "settings.vstGuiWorker": "在獨立的執行緒中執行 VST 介面",
+  "settings.vstGuiWorkerHelp": "在與頁面不同的執行緒（Worker）中執行 VST 本身的介面，首次開啟載入時畫面不會卡住。關閉後在頁面執行緒中執行",
 
   "export.title": "匯出音訊檔",
   "export.run": "匯出",

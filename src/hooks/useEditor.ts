@@ -3,7 +3,7 @@ import { fxHost } from '../effects'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Clip, Range } from '../audio/types'
 import { clipDuration } from '../audio/types'
-import { AUDIO_ACCEPT, configurePlayback, decodeFile, missingPlugins, setAutoBypass, whenPluginsLoaded } from 'wevocal-lib'
+import { AUDIO_ACCEPT, configurePlayback, decodeFile, missingPlugins, setAutoBypass, setVstGuiWorker, whenPluginsLoaded } from 'wevocal-lib'
 import { PROJECT_EXT, isProjectFile, loadProject, type Project } from '../project/projectFile'
 import { normalizeRanges } from '../audio/multiRange'
 import { usePlayer } from '../audio/usePlayer'
@@ -194,6 +194,7 @@ export function useEditor() {
   const { suspendWhenStopped, playbackSession } = settings
   useEffect(() => configurePlayback({ suspendWhenStopped, playbackSession, report: reportAudioContext }), [suspendWhenStopped, playbackSession])
   useEffect(() => setAutoBypass(settings.autoBypass), [settings.autoBypass])
+  useEffect(() => setVstGuiWorker(settings.vstGuiWorker), [settings.vstGuiWorker])
 
   // 原音を持たない設定にしたら、加工後の表示に戻す（原音の切り替えは出さない）
   useEffect(() => {

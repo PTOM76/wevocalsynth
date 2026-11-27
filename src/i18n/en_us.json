@@ -315,6 +315,8 @@
   "settings.dockWindowSnapHelp": "Drop a dialog shown in a separate window at an edge of the main window to dock it there.",
   "settings.autoBypass": "Bypass heavy plugins automatically",
   "settings.autoBypassHelp": "When a plugin keeps failing to keep up, bypass it so the sound does not keep breaking up. When off, the plugin stays on even if the sound breaks up. A plugin that stops or outputs broken audio is always bypassed",
+  "settings.vstGuiWorker": "Run VST editors on a separate thread",
+  "settings.vstGuiWorkerHelp": "Run the VST's own editor on a thread separate from the page (a Worker), so the screen does not freeze while it loads the first time. When off, it runs on the page thread",
 
   "export.title": "Export audio",
   "export.run": "Export",

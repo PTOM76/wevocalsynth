@@ -315,6 +315,8 @@
   "settings.dockWindowSnapHelp": "별도 창에 표시한 대화상자를 본체 창의 가장자리에 놓으면 그 가장자리 패널에 고정합니다.",
   "settings.autoBypass": "무거운 플러그인을 자동으로 그대로 통과",
   "settings.autoBypassHelp": "처리가 따라가지 못하는 상태가 계속되면 그 플러그인을 그대로 통과시켜 소리가 끊기지 않게 합니다. 끄면 소리가 끊겨도 계속 적용합니다. 플러그인이 멈췄거나 출력이 깨진 경우에는 이 설정과 관계없이 그대로 통과합니다",
+  "settings.vstGuiWorker": "VST 화면을 별도 스레드에서 실행",
+  "settings.vstGuiWorkerHelp": "VST 자체 화면을 페이지와 별도의 스레드(Worker)에서 실행합니다. 처음 열 때 불러오는 동안 화면이 멈추지 않습니다. 끄면 페이지 스레드에서 실행합니다",
 
   "export.title": "오디오 파일 내보내기",
   "export.run": "내보내기",

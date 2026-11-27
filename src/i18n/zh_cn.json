@@ -315,6 +315,8 @@
   "settings.dockWindowSnapHelp": "将显示在独立窗口中的对话框拖到主窗口边缘后松开，会停靠到该边的面板。",
   "settings.autoBypass": "自动直通过重的插件",
   "settings.autoBypassHelp": "处理持续跟不上时，让该插件直通，以免声音断续。关闭后，即使声音断续也继续应用。插件停止或输出损坏时，无论此设置如何都会直通",
+  "settings.vstGuiWorker": "在单独的线程中运行 VST 界面",
+  "settings.vstGuiWorkerHelp": "在与页面不同的线程（Worker）中运行 VST 自身的界面，首次打开加载时界面不会卡住。关闭后在页面线程中运行",
 
   "export.title": "导出音频文件",
   "export.run": "导出",

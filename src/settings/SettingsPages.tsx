@@ -254,6 +254,7 @@ export function settingsPages({ draft, set, onClose, t, project, go }: PageProps
         {S('showVoiceSplit')}
         {S('showVst')}
         {S('autoBypass')}
+        {S('vstGuiWorker')}
         {S('showDevPlugins')}
         {S('showKanaVoice')}
         {draft.showKanaVoice && S('kanaStrength')}
