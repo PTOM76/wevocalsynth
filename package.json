@@ -17,7 +17,8 @@
     "build:addons:dev": "node scripts/build-addons.mjs public",
     "docs:shots": "node scripts/screenshots/run.mjs",
     "i18n": "node scripts/i18n.mjs",
-    "map": "node scripts/map.mjs"
+    "map": "node scripts/map.mjs",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@huggingface/transformers": "^4.3.1",
+    "@tauri-apps/cli": "^2.13.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",

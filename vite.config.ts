@@ -45,6 +45,8 @@ export default defineConfig({
     // ボーカル抽出と文字化を wasm のマルチスレッドで動かすため、cross-origin isolation にする（memo/wasm-threads.md）
     pevenIsolation(),
     VitePWA({
+      // ネイティブ版（Tauri。TAURI_ENV_PLATFORM がある）では使わない
+      disable: !!process.env.TAURI_ENV_PLATFORM,
       // 新しい版は利用者が「更新」を押したときに切り替える（作業中に勝手に再読み込みしない。UpdatePrompt 参照）
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon.png'],
