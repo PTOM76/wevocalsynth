@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "WeVocalSynth",
   "version": "../package.json",
-  "identifier": "net.pitan76.wevocal.synth",
+  "identifier": "net.pitan76.wevocalsynth",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5174",
