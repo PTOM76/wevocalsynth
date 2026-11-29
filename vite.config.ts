@@ -1,3 +1,4 @@
+import { rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -7,6 +8,9 @@ import { APP_INFO } from './src/appInfo.ts'
 import { ISOLATION_SCRIPT, pevenAddonsRoute, pevenApp, pevenIsolation, pevenManifest } from './pevenmui/src/vite.ts'
 
 // https://vite.dev/config/
+/** ネイティブ版（Tauri）のビルドか */
+const NATIVE = !!process.env.TAURI_ENV_PLATFORM
+
 export default defineConfig({
   // GitHub Pages ではリポジトリ名のサブパスで配信されるため、CI から BASE_PATH で指定する
   base: process.env.BASE_PATH ?? '/',
@@ -44,9 +48,8 @@ export default defineConfig({
     pevenApp(APP_INFO, { version: pkg.version }),
     // ボーカル抽出と文字化を wasm のマルチスレッドで動かすため、cross-origin isolation にする（memo/wasm-threads.md）
     pevenIsolation(),
+    // ネイティブ版（Tauri）は、アプリ本体を事前に保存せず、追加機能を保存先から返すためだけに Service Worker を使う
     VitePWA({
-      // ネイティブ版（Tauri。TAURI_ENV_PLATFORM がある）では使わない
-      disable: !!process.env.TAURI_ENV_PLATFORM,
       // 新しい版は利用者が「更新」を押したときに切り替える（作業中に勝手に再読み込みしない。UpdatePrompt 参照）
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon.png'],
@@ -82,7 +85,11 @@ export default defineConfig({
         // 更新で切り替わったときに、名前の違う古い版のキャッシュを消す
         cleanupOutdatedCaches: true,
         // wasm もオフラインで使えるようにキャッシュ対象に含める。フォントは woff2 だけ（woff は woff2 に対応しないブラウザ用で、読まれない）
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
+        globPatterns: NATIVE ? [] : ['**/*.{js,css,html,svg,png,woff2,wasm}'],
+        navigateFallback: NATIVE ? null : 'index.html',
+        // ネイティブ版は、初めて起動したときから追加機能を返せるよう、すぐに有効にしてページを受け持つ（事前に保存するものが無いので、更新の確認も要らない）
+        skipWaiting: NATIVE,
+        clientsClaim: NATIVE,
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         // 追加機能はアプリ本体のプリキャッシュに入れず、導入した人だけ別のキャッシュに保存する（docs/EXTRACTOR.md）
         globIgnores: ['addons/**'],
@@ -92,5 +99,13 @@ export default defineConfig({
         runtimeCaching: [pevenAddonsRoute(APP_INFO.id, 'wevocal-addons')],
       },
     }),
+    // ネイティブ版は、追加機能をアプリに入れない（使うときに公開しているサイトから取る。インストーラーが大きくなるため）
+    {
+      name: 'native-without-addons',
+      apply: 'build',
+      closeBundle() {
+        if (NATIVE) rmSync(fileURLToPath(new URL('./dist/addons', import.meta.url)), { recursive: true, force: true })
+      },
+    },
   ],
 })
