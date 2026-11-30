@@ -1,4 +1,5 @@
 // 再生（全トラックのミックス、ループ、音量メーター、フェーダーと EQ）
+import { chainLatency } from 'wevocal-lib'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Clip, Range } from './types'
 import { makePanner } from '../effects/fader/fader'
@@ -275,12 +276,21 @@ export function usePlayer(
       curveNodeRef.current = curveNode
       panRef.current = panner
       const trackEffects = effectsOf(id)
+      // FX の遅れ（ネイティブ版の VST の受け渡し口など）をそろえる: いちばん遅いトラックに合わせて、ほかを遅らせる。再生位置の表示もその分ずらす
+      const lat = (trackId: string) => chainLatency(valuesOfRef.current(trackId).fx, ctx.sampleRate, true)
+      const late = Math.max(lat(id), ...others.map((o) => lat(o.id)))
+      const align = (trackId: string) => {
+        const d = ctx.createDelay(Math.max(1, late + 0.01))
+        d.delayTime.value = late - lat(trackId)
+        made.push(d)
+        return d
+      }
       const mute = ctx.createGain()
       made.push(mute)
       mute.gain.value = muted ? 0 : 1
       muteNodes.current.set(id, mute)
       src.connect(gain).connect(panner).connect(curveNode).connect(trackEffects.input)
-      trackEffects.output.connect(mute).connect(meter).connect(master)
+      trackEffects.output.connect(align(id)).connect(mute).connect(meter).connect(master)
       src.onended = () => {
         // ループ中は範囲の先頭から鳴らし直す（音量の予約なども作り直すため、音源ごと作り直す）
         const l = loopRef.current
@@ -312,13 +322,13 @@ export function usePlayer(
           muteNodes.current.set(o.id, mute)
           const fx = effectsOf(o.id)
           e.connect(fx.input)
-          fx.output.connect(mute).connect(m).connect(master)
+          fx.output.connect(align(o.id)).connect(mute).connect(m).connect(master)
           e.start(at, start, Math.min(end, clipDuration(o.clip)) - start)
           return e
         })
       nodesRef.current = made
       playToRef.current = to
-      clockRef.current = { ctxStart: at, offset: start, end }
+      clockRef.current = { ctxStart: at + late, offset: start, end }
       scheduleGain()
       scheduleCurve()
       setPosition(start)
