@@ -1,4 +1,5 @@
 // 起動時の処理（自動保存からの復元、ファイルから起動、抽出から戻る）
+import { nativeLaunchFiles } from 'wevocal-lib'
 import { useEffect, useRef } from 'react'
 import { rememberLaunched } from 'pevenmui/web'
 import type { Clip } from '../audio/types'
@@ -60,6 +61,12 @@ useEffect(() => {
       rememberLaunched(handle, f)
       void loadFileRef.current(f)
     })
+  })
+  // ネイティブ版は、関連付けたファイルから起動したとき、そのファイルをネイティブ側から受け取る
+  void nativeLaunchFiles().then((files) => {
+    if (!files[0]) return
+    launchedRef.current = true
+    void loadFileRef.current(files[0])
   })
 }, [])
 
