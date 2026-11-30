@@ -1,5 +1,6 @@
 // ヘルプのコマンド（ユーザーガイド、ショートカット、更新の確認など）
 import { checkForUpdate, promptUpdate } from 'pevenmui/pwa'
+import { isNativeApp } from 'pevenmui/web'
 import { i18n, resolveLang } from '../i18n/i18n'
 import { openExternal, USER_GUIDE_URL } from '../links'
 import { defineCommands } from './types'
@@ -10,6 +11,8 @@ export const helpCommands = defineCommands({
   // 新しい版があれば、右下の通知（UpdatePrompt）からそのまま更新できる。ここでは結果だけを知らせる
   checkUpdate: {
     label: 'menu.checkUpdate',
+    // ネイティブ版は Service Worker で更新しない（新しい版のインストーラーで更新する）
+    visible: () => !isNativeApp(),
     run: (c) =>
       void checkForUpdate().then((r) => {
         if (r.kind === 'found') return promptUpdate(r.build)
