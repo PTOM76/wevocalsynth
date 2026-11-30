@@ -6,7 +6,7 @@
 //! wasm ビルドは wasm-bindgen を使わず小さな C ABI だけを公開し、Web Worker 内で
 //! 素の `WebAssembly.instantiate` で読み込めるようにしている。
 
-mod ffi;
+pub mod ffi;
 pub mod kana;
 // 和音の分離は wevocal-lib に移した（WeVocal Studio と共通）。crate::voices のままで使える
 pub use wevocal_lib::voices;

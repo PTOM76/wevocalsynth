@@ -1,4 +1,5 @@
 // DSP の Worker への頼みごと（加工、解析）と、Worker の管理
+import { isNative } from 'wevocal-lib'
 import { ALGORITHM_ID, type Algorithm } from 'wevocal-lib'
 import type { DspRequest, DspResponse } from './worker'
 import { markActivity, recordDspJob, reportMemory } from '../debug/debugStats'
@@ -29,7 +30,8 @@ const pending = new Map<number, Pending & { lane: Lane }>()
 function getWorker(lane: Lane) {
   let worker = workers.get(lane)
   if (!worker) {
-    worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+    // ネイティブ版は、Worker がネイティブ側の処理を呼ぶ（名前で知らせる）
+    worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: isNative() ? 'native' : 'dsp' })
     worker.onmessage = (e: MessageEvent<DspResponse>) => {
       // wasm のメモリの大きさ（デバッグ表示の mem に出す。iOS ではブラウザのメモリ量が見えないため）
       if ('wasmBytes' in e.data) return reportMemory(`wasm ${lane}`, e.data.wasmBytes)

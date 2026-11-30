@@ -1,5 +1,6 @@
 // wasm の DSP エンジンをメインスレッド外で実行する Worker
 import wasmUrl from './wevocal_dsp.wasm?url'
+import { NativeDsp } from './nativeDsp'
 
 interface DspExports {
   memory: WebAssembly.Memory
@@ -172,7 +173,9 @@ function reportProgress(p: number) {
   scope.postMessage(res)
 }
 
-const ready: Promise<DspExports> = fetch(wasmUrl)
+// ネイティブ版（Worker の名前が native）は、ネイティブ側の処理を呼ぶ（wasm と同じ形。nativeDsp.ts）
+const native = self.name === 'native' ? new NativeDsp() : null
+const ready: Promise<DspExports> = native ? Promise.resolve(native as unknown as DspExports) : fetch(wasmUrl)
   .then((r) => r.arrayBuffer())
   .then((bytes) => WebAssembly.instantiate(bytes, { env: { report_progress: reportProgress } }))
   .then((r) => r.instance.exports as unknown as DspExports)
@@ -183,6 +186,7 @@ scope.onmessage = async (e: MessageEvent<DspRequest>) => {
     const dsp = await ready
     currentId = req.id
     lastProgress = -1
+    native?.reset()
     const channels = (OPS[req.kind] as (dsp: DspExports, r: DspRequest) => Float32Array[])(dsp, req)
     scope.postMessage({ id: req.id, channels } satisfies DspResponse, channels.map((c) => c.buffer))
   } catch (err) {

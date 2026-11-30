@@ -165,6 +165,7 @@ src/debug/
 
 src/dsp/
   engine.ts  DSP の Worker への頼みごと（加工、解析）と、Worker の管理
+  nativeDsp.ts  ネイティブ版で、dsp の wasm の代わりにネイティブ側（src-tauri の dsp.rs）を呼ぶ（WeVocal Studio と同じ形）。wasm と同じ形（メモリの番地、alloc_f32、output_ptr）にまねて、worker.ts の処理をそのまま使う。
   parallel.ts  長い音を区間に分けて並列に加工する（試験的）
   worker.ts  wasm の DSP エンジンをメインスレッド外で実行する Worker
 
