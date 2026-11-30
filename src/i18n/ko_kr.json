@@ -1065,6 +1065,7 @@
   "plugins.vst.noticeNative": "VST는 이 PC에서 그대로 동작합니다",
   "plugins.vst.warningNative": "이 PC에서 VST를 그대로 실행합니다. 플러그인이 비정상 종료되면 앱도 종료될 수 있습니다",
   "plugins.warning.folderOnly": "플러그인을 선택한 폴더에는 저장했지만 브라우저 저장소에는 저장하지 못했습니다. 사용하려면 폴더 접근 권한을 유지하세요.",
+  "plugins.missing.local": "이 PC에서 설치",
 
   "dock.dock": "패널에 고정",
   "dock.undock": "대화상자로 표시",

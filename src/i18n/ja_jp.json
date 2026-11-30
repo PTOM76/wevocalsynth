@@ -1065,6 +1065,7 @@
   "plugins.vst.noticeNative": "VST はこのパソコンでそのまま動きます",
   "plugins.vst.warningNative": "このパソコンで VST をそのまま動かします。プラグインが異常終了すると、アプリも終了することがあります",
   "plugins.warning.folderOnly": "プラグインは指定フォルダーに保存しましたが、ブラウザー内キャッシュには保存できませんでした。フォルダーへのアクセスを許可したままご利用ください。",
+  "plugins.missing.local": "このパソコンから導入",
 
   "dock.dock": "欄に置く",
   "dock.undock": "ダイアログにする",

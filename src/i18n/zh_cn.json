@@ -1065,6 +1065,7 @@
   "plugins.vst.noticeNative": "VST 在本机上直接运行",
   "plugins.vst.warningNative": "在本机上直接运行 VST。插件异常退出时，应用也可能随之关闭",
   "plugins.warning.folderOnly": "插件已保存到所选文件夹，但无法保存到浏览器存储。请保持文件夹访问权限以继续使用。",
+  "plugins.missing.local": "从本机安装",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作为对话框显示",
