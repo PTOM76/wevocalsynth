@@ -177,7 +177,7 @@ export function useVocalExtract(d: Deps) {
     if (!options) return
     // 主旋律モデルも導入済みにする
     const plan = await planBackend({ ...base(), model: LEAD_MODEL })
-    if (!(await d.ensure(VOCAL_MODELS[LEAD_MODEL].addon, [plan.runtimeAddon]))) return
+    if (!(await d.ensure(VOCAL_MODELS[LEAD_MODEL].addon, [plan.runtimeAddon].filter(Boolean)))) return
     await d.prepare()
     let done = false
     markExtracting()
@@ -209,10 +209,10 @@ export function useVocalExtract(d: Deps) {
     const edited = track.clip
     const options: ExtractOptions = { ...base(), stemModel: d.stemModel }
     const plan = await planBackend(options)
-    if (!(await d.ensure(STEM_MODELS[d.stemModel].addon, [plan.runtimeAddon]))) return
+    if (!(await d.ensure(STEM_MODELS[d.stemModel].addon, [plan.runtimeAddon].filter(Boolean)))) return
     if (d.stemChorus) {
       const lead = await planBackend({ ...base(), model: LEAD_MODEL })
-      if (!(await d.ensure(VOCAL_MODELS[LEAD_MODEL].addon, [lead.runtimeAddon]))) return
+      if (!(await d.ensure(VOCAL_MODELS[LEAD_MODEL].addon, [lead.runtimeAddon].filter(Boolean)))) return
     }
     await d.prepare()
     let done = false
