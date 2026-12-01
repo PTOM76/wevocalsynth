@@ -5071,7 +5071,7 @@ dependencies = [
 
 [[package]]
 name = "wevocalsynth"
-version = "1.5.11"
+version = "1.5.12"
 dependencies = [
  "log",
  "serde",
