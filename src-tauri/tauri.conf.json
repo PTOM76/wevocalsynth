@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5174",
-    "beforeDevCommand": "cargo build --release --target i686-pc-windows-msvc --bin wevocal-vst32 --manifest-path wevocal-lib/native/Cargo.toml && npm run dev -- --port 5174 --strictPort",
-    "beforeBuildCommand": "cargo build --release --target i686-pc-windows-msvc --bin wevocal-vst32 --manifest-path wevocal-lib/native/Cargo.toml && npm run build"
+    "beforeDevCommand": "npm run dev -- --port 5174 --strictPort",
+    "beforeBuildCommand": "npm run build"
   },
   "app": {
     "windows": [
@@ -32,10 +32,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": "all",
     "createUpdaterArtifacts": true,
     "fileAssociations": [{ "ext": ["wvsp"], "name": "WeVocalSynth Project", "description": "WeVocalSynth Project", "role": "Editor", "mimeType": "application/x-wevocalsynth-project" }],
-    "resources": { "../wevocal-lib/native/target/i686-pc-windows-msvc/release/wevocal-vst32.exe": "wevocal-vst32.exe" },
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
   },
   "plugins": {
