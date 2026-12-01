@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/roboto/400.css'
 import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
-import { AddonsContext, PevenProvider, preventPageZoom } from 'pevenmui'
+import { AddonsContext, PevenProvider, setupNativeWindow, preventPageZoom } from 'pevenmui'
 import { createPackageStore, packageFolderOf } from 'pevenmui/web'
 import App from './App.tsx'
 import CleanExtractScreen from './components/CleanExtractScreen'
@@ -19,6 +19,8 @@ import WindowLimitScreen from './components/WindowLimitScreen'
 import { addonsContext } from './addons/addons'
 
 // ネイティブ版（Tauri）は、WebView2 の既定の右クリックのメニュー（戻る、再読み込み、検証）を出さない。文字の入力欄ではコピーや貼り付けのために残す
+// ネイティブ版の窓（タイトルバーの配色、F11 の全画面）
+setupNativeWindow()
 if ('__TAURI_INTERNALS__' in window) {
   window.addEventListener('contextmenu', (e) => {
     const el = e.target as HTMLElement | null
