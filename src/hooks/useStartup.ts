@@ -63,11 +63,15 @@ useEffect(() => {
     })
   })
   // ネイティブ版は、関連付けたファイルから起動したとき、そのファイルをネイティブ側から受け取る
-  void nativeLaunchFiles().then((files) => {
-    if (!files[0]) return
-    launchedRef.current = true
-    void loadFileRef.current(files[0])
-  })
+  const launch = () =>
+    void nativeLaunchFiles().then((files) => {
+      if (!files[0]) return
+      launchedRef.current = true
+      void loadFileRef.current(files[0])
+    })
+  launch()
+  // 起動しているときに、もう一度ファイルから起動されたとき（ネイティブ側が呼ぶ）
+  ;(window as Window & { __wevocalLaunch?: () => void }).__wevocalLaunch = launch
 }, [])
 
 // メモリが足りないときの抽出（再読み込みして行う）から戻ったら、結果を反映した作業を開く（project/cleanExtract.ts）
