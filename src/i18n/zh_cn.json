@@ -1051,6 +1051,7 @@
   "plugins.error.reserved": "不能使用内置插件的 id",
   "plugins.error.vst": "无法加载 VST（不支持的 DLL，或使用了模拟器不支持的指令）",
   "plugins.error.wam": "无法加载 WebAudio Modules（不是 WAM，或无法使用共享内存）",
+  "plugins.error.jsfx": "无法转换 JSFX（包含不支持的写法）",
   "plugins.update": "更新",
   "plugins.updated": "已更新",
   "plugins.upToDate": "已是最新",
@@ -1066,6 +1067,7 @@
   "plugins.vst.addFolder": "添加文件夹",
   "plugins.warning.folderOnly": "插件已保存到所选文件夹，但无法保存到浏览器存储。请保持文件夹访问权限以继续使用。",
   "plugins.missing.local": "从本机安装",
+  "plugins.jsfx.pick": "选择 JSFX",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作为对话框显示",

@@ -1051,6 +1051,7 @@
   "plugins.error.reserved": "기본 플러그인의 id는 사용할 수 없습니다",
   "plugins.error.vst": "VST를 불러올 수 없습니다 (지원하지 않는 DLL이거나 에뮬레이터가 지원하지 않는 명령을 사용합니다)",
   "plugins.error.wam": "WebAudio Modules를 불러오지 못했습니다(WAM이 아니거나 공유 메모리를 사용할 수 없는 환경입니다)",
+  "plugins.error.jsfx": "JSFX를 변환할 수 없습니다(지원하지 않는 구문이 있습니다)",
   "plugins.update": "업데이트",
   "plugins.updated": "업데이트했습니다",
   "plugins.upToDate": "최신입니다",
@@ -1066,6 +1067,7 @@
   "plugins.vst.addFolder": "폴더 추가",
   "plugins.warning.folderOnly": "플러그인을 선택한 폴더에는 저장했지만 브라우저 저장소에는 저장하지 못했습니다. 사용하려면 폴더 접근 권한을 유지하세요.",
   "plugins.missing.local": "이 PC에서 설치",
+  "plugins.jsfx.pick": "JSFX 선택",
 
   "dock.dock": "패널에 고정",
   "dock.undock": "대화상자로 표시",

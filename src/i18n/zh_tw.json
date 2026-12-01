@@ -1051,6 +1051,7 @@
   "plugins.error.reserved": "不能使用內建外掛的 id",
   "plugins.error.vst": "無法載入 VST（不支援的 DLL，或使用了模擬器不支援的指令）",
   "plugins.error.wam": "無法載入 WebAudio Modules（不是 WAM，或無法使用共用記憶體）",
+  "plugins.error.jsfx": "無法轉換 JSFX（包含不支援的寫法）",
   "plugins.update": "更新",
   "plugins.updated": "已更新",
   "plugins.upToDate": "已是最新",
@@ -1066,6 +1067,7 @@
   "plugins.vst.addFolder": "新增資料夾",
   "plugins.warning.folderOnly": "外掛程式已儲存到所選資料夾，但無法儲存到瀏覽器儲存空間。請保持資料夾存取權限以繼續使用。",
   "plugins.missing.local": "從本機安裝",
+  "plugins.jsfx.pick": "選擇 JSFX",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作為對話方塊顯示",
