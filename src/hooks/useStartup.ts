@@ -1,7 +1,7 @@
 // 起動時の処理（自動保存からの復元、ファイルから起動、抽出から戻る）
-import { nativeLaunchFiles } from 'wevocal-lib'
+import { nativeLaunchFiles, nativePaths } from 'wevocal-lib'
 import { useEffect, useRef } from 'react'
-import { rememberLaunched } from 'pevenmui/web'
+import { rememberLaunched, rememberNativeFile } from 'pevenmui/web'
 import type { Clip } from '../audio/types'
 import type { EditParams } from '../components/EditPanel'
 import { t } from '../i18n/i18n'
@@ -66,6 +66,11 @@ useEffect(() => {
   const launch = () =>
     void nativeLaunchFiles().then((files) => {
       if (!files[0]) return
+      // 場所の分かっているファイルとして覚える（上書き保存で許可を求めない）
+      for (const f of files) {
+        const path = nativePaths.get(f)
+        if (path) rememberNativeFile(f, path)
+      }
       launchedRef.current = true
       void loadFileRef.current(files[0])
     })
