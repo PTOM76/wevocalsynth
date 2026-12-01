@@ -1068,6 +1068,8 @@
   "plugins.warning.folderOnly": "플러그인을 선택한 폴더에는 저장했지만 브라우저 저장소에는 저장하지 못했습니다. 사용하려면 폴더 접근 권한을 유지하세요.",
   "plugins.missing.local": "이 PC에서 설치",
   "plugins.jsfx.pick": "JSFX 선택",
+  "plugins.jsfx.scan": "이 컴퓨터의 JSFX 찾기",
+  "plugins.jsfx.scanEmpty": "JSFX를 찾지 못했습니다",
 
   "dock.dock": "패널에 고정",
   "dock.undock": "대화상자로 표시",

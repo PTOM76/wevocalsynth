@@ -1068,6 +1068,8 @@
   "plugins.warning.folderOnly": "プラグインは指定フォルダーに保存しましたが、ブラウザー内キャッシュには保存できませんでした。フォルダーへのアクセスを許可したままご利用ください。",
   "plugins.missing.local": "このパソコンから導入",
   "plugins.jsfx.pick": "JSFX を選ぶ",
+  "plugins.jsfx.scan": "このパソコンの JSFX を探す",
+  "plugins.jsfx.scanEmpty": "JSFX が見つかりませんでした",
 
   "dock.dock": "欄に置く",
   "dock.undock": "ダイアログにする",

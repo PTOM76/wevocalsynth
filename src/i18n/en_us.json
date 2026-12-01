@@ -1068,6 +1068,8 @@
   "plugins.warning.folderOnly": "The plugin was saved to the selected folder but not browser storage. Keep access to the folder enabled to use it.",
   "plugins.missing.local": "Install from this PC",
   "plugins.jsfx.pick": "Choose JSFX",
+  "plugins.jsfx.scan": "Find JSFX on this computer",
+  "plugins.jsfx.scanEmpty": "No JSFX found",
 
   "dock.dock": "Dock",
   "dock.undock": "Show as a dialog",

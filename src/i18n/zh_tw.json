@@ -1068,6 +1068,8 @@
   "plugins.warning.folderOnly": "外掛程式已儲存到所選資料夾，但無法儲存到瀏覽器儲存空間。請保持資料夾存取權限以繼續使用。",
   "plugins.missing.local": "從本機安裝",
   "plugins.jsfx.pick": "選擇 JSFX",
+  "plugins.jsfx.scan": "尋找此電腦上的 JSFX",
+  "plugins.jsfx.scanEmpty": "找不到 JSFX",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作為對話方塊顯示",
