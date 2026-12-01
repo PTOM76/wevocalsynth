@@ -1071,6 +1071,9 @@
   "plugins.jsfx.pick": "Choose JSFX",
   "plugins.jsfx.scan": "Find JSFX on this computer",
   "plugins.jsfx.scanEmpty": "No JSFX found",
+  "plugins.pick": "Choose plug-in",
+  "plugins.scan": "Find plug-ins on this computer",
+  "plugins.scanEmpty": "No plug-ins found",
 
   "dock.dock": "Dock",
   "dock.undock": "Show as a dialog",

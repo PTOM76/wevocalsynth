@@ -1071,6 +1071,9 @@
   "plugins.jsfx.pick": "選擇 JSFX",
   "plugins.jsfx.scan": "尋找此電腦上的 JSFX",
   "plugins.jsfx.scanEmpty": "找不到 JSFX",
+  "plugins.pick": "選擇外掛程式",
+  "plugins.scan": "在此電腦上尋找外掛程式",
+  "plugins.scanEmpty": "找不到外掛程式",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作為對話方塊顯示",

@@ -1071,6 +1071,9 @@
   "plugins.jsfx.pick": "JSFX を選ぶ",
   "plugins.jsfx.scan": "このパソコンの JSFX を探す",
   "plugins.jsfx.scanEmpty": "JSFX が見つかりませんでした",
+  "plugins.pick": "プラグインを選ぶ",
+  "plugins.scan": "このパソコンからプラグインを探す",
+  "plugins.scanEmpty": "プラグインが見つかりませんでした",
 
   "dock.dock": "欄に置く",
   "dock.undock": "ダイアログにする",

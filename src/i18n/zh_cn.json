@@ -1071,6 +1071,9 @@
   "plugins.jsfx.pick": "选择 JSFX",
   "plugins.jsfx.scan": "查找此电脑上的 JSFX",
   "plugins.jsfx.scanEmpty": "未找到 JSFX",
+  "plugins.pick": "选择插件",
+  "plugins.scan": "在此电脑上查找插件",
+  "plugins.scanEmpty": "未找到插件",
 
   "dock.dock": "停靠到面板",
   "dock.undock": "作为对话框显示",
