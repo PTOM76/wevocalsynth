@@ -5176,6 +5176,7 @@ dependencies = [
  "wevocal-dsp",
  "wevocal-native",
  "windows-core",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
