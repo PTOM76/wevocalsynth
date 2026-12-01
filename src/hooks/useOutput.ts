@@ -14,6 +14,7 @@ import type { EditParams } from '../components/EditPanel'
 import type { Document } from './useDocument'
 import type { useTask } from './useTask'
 import { t } from '../i18n/i18n'
+import { nativePathOf } from 'pevenmui'
 
 interface Deps {
   /** 開いている文書（名前、トラック、保存先、未保存の印） */
@@ -21,7 +22,8 @@ interface Deps {
   params: EditParams
   selections: Range[]
   task: ReturnType<typeof useTask>
-  notify: (message: string) => void
+  /** 知らせる。path は書き出したファイルの場所（ネイティブ版。通知に「場所を開く」を付ける） */
+  notify: (message: string, path?: string) => void
   /** 書き出し終わったらダイアログを閉じる */
   closeExport: () => void
   /** 音声の書き出しは、書き出しダイアログの保存先フォルダーとファイル名へ保存する（フォルダーを扱えるブラウザのとき） */
@@ -112,7 +114,7 @@ export function useOutput(d: Deps) {
       await target.write(blob)
       doc.markSaved()
       d.closeExport()
-      d.notify(folder ? t('export.savedTo', { name: folder.name, folder: folder.folder }) : t('toast.exported'))
+      d.notify(folder ? t('export.savedTo', { name: folder.name, folder: folder.folder }) : t('toast.exported'), nativePathOf((target as { file?: unknown }).file) ?? undefined)
     }, 'export')
   }
 

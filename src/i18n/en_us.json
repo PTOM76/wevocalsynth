@@ -84,6 +84,7 @@
   "toast.loadFailed": "Failed to open {file} ({error})",
   "toast.silentNormalize": "Cannot normalize silence",
   "toast.missingPlugins": "Some plugins are not installed ({ids}). Add them in Settings, Plugins. Until then they are bypassed.",
+  "toast.reveal": "Show in folder",
 
   "settings.groupFile": "Files",
   "settings.rememberFolder": "Remember folders for open and save",

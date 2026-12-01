@@ -14,7 +14,7 @@ import { detectMode, modeSettings, type Mode } from '../audio/detectMode'
 import type { EditParams } from '../components/EditPanel'
 import type { Source } from '../components/StatusBar'
 import { useDocument } from './useDocument'
-import { useFileDrop, useFilePicker, useRecentFiles, type NoticeMessageData } from 'pevenmui'
+import { revealNativePath, useFileDrop, useFilePicker, useRecentFiles, type NoticeMessageData } from 'pevenmui'
 import { useClipAnalysis } from './useClipAnalysis'
 import { usePreview } from './usePreview'
 import { usePitchTarget } from './usePitchTarget'
@@ -357,7 +357,7 @@ export function useEditor() {
     params,
     selections,
     task,
-    notify: (message) => setToast({ severity: 'success', message }),
+    notify: (message, path) => setToast({ severity: 'success', message, ...(path ? { actions: [{ label: t('toast.reveal'), onClick: () => revealNativePath(path) }] } : {}) }),
     closeExport: () => setExportOpen(false),
     exportToFolder: canSaveToFolder(),
     finish: { normalize: settings.exportNormalize, fadeMs: settings.exportFadeMs },
@@ -370,7 +370,7 @@ export function useEditor() {
     task,
     ensure: addons.ensure,
     exportToFolder: canSaveToFolder(),
-    notify: (message) => setToast({ severity: 'success', message }),
+    notify: (message, path) => setToast({ severity: 'success', message, ...(path ? { actions: [{ label: t('toast.reveal'), onClick: () => revealNativePath(path) }] } : {}) }),
   })
 
 

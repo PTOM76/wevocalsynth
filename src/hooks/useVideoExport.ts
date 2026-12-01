@@ -8,6 +8,7 @@ import type { VideoExportSettings } from '../components/VideoExportDialog'
 import { videoLook, type VideoExportPrefs } from '../components/videoPrefs'
 import type { useTask } from './useTask'
 import { t } from '../i18n/i18n'
+import { nativePathOf } from 'pevenmui'
 
 interface Deps {
   present: Clip | null
@@ -18,7 +19,8 @@ interface Deps {
   /** 追加機能「変換」を確かめる（未導入なら導入の案内） */
   ensure: (id: string) => Promise<boolean>
   exportToFolder: boolean
-  notify: (message: string) => void
+  /** 知らせる。path は書き出したファイルの場所（ネイティブ版。通知に「場所を開く」を付ける） */
+  notify: (message: string, path?: string) => void
 }
 
 /** 動画の書き出し（追加機能「変換」。memo/video-export.md） */
@@ -61,7 +63,7 @@ export function useVideoExport(d: Deps) {
       })
       await target.write(blob)
       setOpen(false)
-      d.notify(folder ? t('export.savedTo', { name: folder.name, folder: folder.folder }) : t('toast.exported'))
+      d.notify(folder ? t('export.savedTo', { name: folder.name, folder: folder.folder }) : t('toast.exported'), nativePathOf((target as { file?: unknown }).file) ?? undefined)
     }, 'export')
   }
 

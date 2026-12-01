@@ -84,6 +84,7 @@
   "toast.loadFailed": "読み込みに失敗しました: {file} ({error})",
   "toast.silentNormalize": "無音のためノーマライズできません",
   "toast.missingPlugins": "入っていないプラグインがあります（{ids}）。設定の「プラグイン」で追加してください。それまでは素通しになります",
+  "toast.reveal": "場所を開く",
 
   "settings.groupFile": "ファイル",
   "settings.rememberFolder": "開く場所と保存先を記憶する",

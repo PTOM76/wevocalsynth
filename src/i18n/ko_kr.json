@@ -84,6 +84,7 @@
   "toast.loadFailed": "불러오기에 실패했습니다: {file} ({error})",
   "toast.silentNormalize": "무음이라 노멀라이즈할 수 없습니다",
   "toast.missingPlugins": "설치되지 않은 플러그인이 있습니다({ids}). 설정의 '플러그인'에서 추가하세요. 그때까지는 바이패스됩니다.",
+  "toast.reveal": "위치 열기",
 
   "settings.groupFile": "파일",
   "settings.rememberFolder": "열기·저장 폴더 기억",
