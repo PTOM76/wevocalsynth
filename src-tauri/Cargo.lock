@@ -5159,7 +5159,7 @@ dependencies = [
 
 [[package]]
 name = "wevocalsynth"
-version = "1.5.12"
+version = "1.5.13"
 dependencies = [
  "libloading 0.8.9",
  "log",
