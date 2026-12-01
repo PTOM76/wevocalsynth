@@ -1062,8 +1062,8 @@
   "plugins.vst.loadHeavy": "負載參考：約為播放時間的 {n}%。無法跟上播放，因此播放時會被旁通，匯出時套用",
   "plugins.vst.scan": "尋找本機的 VST",
   "plugins.vst.scanEmpty": "找不到 VST",
-  "plugins.vst.noticeNative": "VST 在本機上直接執行",
   "plugins.vst.warningNative": "在本機上直接執行 VST。外掛異常結束時，應用程式也可能隨之關閉",
+  "plugins.vst.addFolder": "新增資料夾",
   "plugins.warning.folderOnly": "外掛程式已儲存到所選資料夾，但無法儲存到瀏覽器儲存空間。請保持資料夾存取權限以繼續使用。",
   "plugins.missing.local": "從本機安裝",
 
