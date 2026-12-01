@@ -19,7 +19,8 @@
     "i18n": "node scripts/i18n.mjs",
     "map": "node scripts/map.mjs",
     "tauri": "tauri",
-    "release:native": "node scripts/release-native.mjs"
+    "release:native": "node scripts/release-native.mjs",
+    "changes": "node scripts/changes.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
