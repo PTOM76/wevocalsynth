@@ -1,7 +1,7 @@
 // 開いている文書（プロジェクト）: 名前、テンポ、マーカー、トラックと元に戻す、未保存の印、保存先、タイトル（memo/document.md）
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLeaveGuard } from 'pevenmui'
-import { isStandalone, type SavedFile } from 'pevenmui/web'
+import { isNativeApp, isStandalone, type SavedFile } from 'pevenmui/web'
 import { tempoSegments } from '../audio/tempoMap'
 import { fromStoredSettings, makeTrack, newTrackId, toStoredSettings } from '../audio/tracks'
 import type { Clip } from '../audio/types'
@@ -51,7 +51,8 @@ export function useDocument(settings: Settings) {
   useEffect(() => {
     // PWA の窓はアプリ名を自分で付けるので、名前だけにする（付けると「WeVocalSynth - 名前 - WeVocalSynth」になる）
     const name = `${dirty ? '* ' : ''}${fileName}`
-    document.title = !fileName ? APP_TITLE : isStandalone() ? name : `${name} - ${APP_TITLE}`
+    // ネイティブ版は「プロジェクト名 - アプリ名」（インストールした PWA は窓がアプリ名を付けるので名前だけ）
+    document.title = !fileName ? APP_TITLE : isStandalone() && !isNativeApp() ? name : `${name} - ${APP_TITLE}`
   }, [fileName, dirty])
 
   /** プロジェクト名を変える（自分で付けた名前として覚える） */
