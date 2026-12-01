@@ -1072,5 +1072,24 @@
   "dock.edgeBottom": "아래에 고정",
   "dock.edgeLeft": "왼쪽에 고정",
   "dock.edgeRight": "오른쪽에 고정",
-  "dock.edgeTop": "위에 고정"
+  "dock.edgeTop": "위에 고정",
+
+  "native.settings.languageAuto": "자동(시스템 언어)",
+  "native.settings.themeSystem": "기본(시스템에 맞춤)",
+  "native.settings.autoRestoreHelp": "음성은 이 컴퓨터에만 저장되며 외부로 전송되지 않습니다",
+  "native.settings.groupData": "앱 데이터",
+  "native.settings.outputUnsupported": "이 환경에서는 선택할 수 없습니다",
+  "native.settings.addonFolderHelp": "모델 등 추가 기능을 앱의 저장 영역이 아닌 지정한 폴더에 저장합니다. 설정과 자동 저장한 작업도 복사하므로 앱을 삭제해도 되돌릴 수 있습니다. 설치된 추가 기능도 이 폴더로 옮길 수 있습니다",
+  "native.data.browser": "앱 데이터",
+  "native.data.folderDataHelp": "지정한 폴더에 복사한 설정과 자동 저장한 작업({size}). 앱을 삭제한 뒤에도 여기에서 되돌릴 수 있습니다",
+  "native.data.usageUnknown": "사용량: 확인할 수 없습니다",
+  "native.data.persistOn": "신청했습니다(자동 삭제 대상에서 제외됩니다)",
+  "native.data.persistHelp": "저장 공간이 부족할 때 자동 저장 데이터 등이 자동으로 삭제되지 않도록 신청합니다",
+  "native.data.persistDenied": "거부되었습니다",
+  "native.data.folderRestoreConfirm": "지정한 폴더의 설정과 작업 데이터를 앱으로 되돌리고 다시 불러옵니다. 현재 설정과 자동 저장한 작업은 대체됩니다. 계속하시겠습니까?",
+  "native.export.unsupported": "이 환경은 {formats} 내보내기를 지원하지 않습니다",
+  "native.video.unsupported": "이 환경은 동영상 내보내기를 지원하지 않습니다",
+  "native.extract.noAdapter": "WebGPU를 사용할 수 없습니다(앱을 종료하고 다시 열면 해결될 수 있습니다)",
+  "native.extract.gpuLost": "GPU와의 연결이 끊어졌습니다({reason}). 앱을 종료하고 다시 여세요. 다시 열 때까지 GPU를 사용할 수 없을 수 있습니다",
+  "native.plugins.warning.folderOnly": "플러그인을 지정한 폴더에 저장했지만 앱 캐시에는 저장하지 못했습니다. 폴더 접근을 허용한 상태로 사용하세요."
 }

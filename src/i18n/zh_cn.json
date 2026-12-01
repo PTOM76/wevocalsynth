@@ -1072,5 +1072,24 @@
   "dock.edgeBottom": "停靠在下方",
   "dock.edgeLeft": "停靠在左侧",
   "dock.edgeRight": "停靠在右侧",
-  "dock.edgeTop": "停靠在上方"
+  "dock.edgeTop": "停靠在上方",
+
+  "native.settings.languageAuto": "自动（系统语言）",
+  "native.settings.themeSystem": "默认（跟随系统）",
+  "native.settings.autoRestoreHelp": "音频仅保存在此电脑中，不会发送到外部",
+  "native.settings.groupData": "应用内的数据",
+  "native.settings.outputUnsupported": "此环境无法选择",
+  "native.settings.addonFolderHelp": "将模型等附加功能保存到指定文件夹，而不是应用的存储空间。设置和自动保存的工作也会复制到该文件夹，即使卸载应用也可以恢复。已安装的附加功能也可以移动到此文件夹",
+  "native.data.browser": "应用内的数据",
+  "native.data.folderDataHelp": "复制到指定文件夹的设置和自动保存的工作（{size}）。卸载应用后也可以从这里恢复",
+  "native.data.usageUnknown": "使用量：无法确认",
+  "native.data.persistOn": "已申请（不会被自动删除）",
+  "native.data.persistHelp": "申请在存储空间不足时不自动删除自动保存的数据等",
+  "native.data.persistDenied": "已被拒绝",
+  "native.data.folderRestoreConfirm": "将指定文件夹中的设置和工作数据恢复到应用中并重新加载。当前的设置和自动保存的工作将被替换。确定吗？",
+  "native.export.unsupported": "此环境不支持导出{formats}",
+  "native.video.unsupported": "此环境不支持导出视频",
+  "native.extract.noAdapter": "无法使用 WebGPU（退出并重新打开应用可能会解决）",
+  "native.extract.gpuLost": "与 GPU 的连接已断开（{reason}）。请退出并重新打开应用。重新打开之前可能无法使用 GPU",
+  "native.plugins.warning.folderOnly": "插件已保存到指定文件夹，但无法保存到应用的缓存中。请保持允许访问该文件夹。"
 }

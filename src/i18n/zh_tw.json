@@ -1072,5 +1072,24 @@
   "dock.edgeBottom": "停靠在下方",
   "dock.edgeLeft": "停靠在左側",
   "dock.edgeRight": "停靠在右側",
-  "dock.edgeTop": "停靠在上方"
+  "dock.edgeTop": "停靠在上方",
+
+  "native.settings.languageAuto": "自動（系統語言）",
+  "native.settings.themeSystem": "預設（跟隨系統）",
+  "native.settings.autoRestoreHelp": "音訊僅儲存在此電腦中，不會傳送到外部",
+  "native.settings.groupData": "應用程式內的資料",
+  "native.settings.outputUnsupported": "此環境無法選擇",
+  "native.settings.addonFolderHelp": "將模型等附加功能儲存到指定資料夾，而不是應用程式的儲存空間。設定和自動儲存的工作也會複製到該資料夾，即使解除安裝應用程式也可以還原。已安裝的附加功能也可以移動到此資料夾",
+  "native.data.browser": "應用程式內的資料",
+  "native.data.folderDataHelp": "複製到指定資料夾的設定和自動儲存的工作（{size}）。解除安裝應用程式後也可以從這裡還原",
+  "native.data.usageUnknown": "使用量：無法確認",
+  "native.data.persistOn": "已申請（不會被自動刪除）",
+  "native.data.persistHelp": "申請在儲存空間不足時不自動刪除自動儲存的資料等",
+  "native.data.persistDenied": "已被拒絕",
+  "native.data.folderRestoreConfirm": "將指定資料夾中的設定和工作資料還原到應用程式中並重新載入。目前的設定和自動儲存的工作將被取代。確定嗎？",
+  "native.export.unsupported": "此環境不支援匯出{formats}",
+  "native.video.unsupported": "此環境不支援匯出影片",
+  "native.extract.noAdapter": "無法使用 WebGPU（結束並重新開啟應用程式可能會解決）",
+  "native.extract.gpuLost": "與 GPU 的連線已中斷（{reason}）。請結束並重新開啟應用程式。重新開啟之前可能無法使用 GPU",
+  "native.plugins.warning.folderOnly": "外掛程式已儲存到指定資料夾，但無法儲存到應用程式的快取中。請保持允許存取該資料夾。"
 }
