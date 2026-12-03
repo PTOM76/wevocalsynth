@@ -1,6 +1,6 @@
 [package]
 name = "wevocalsynth"
-version = "1.5.14"
+version = "1.5.15"
 description = "WeVocalSynth のネイティブ版（Tauri）"
 license = "MIT"
 edition = "2024"
